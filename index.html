@@ -53,12 +53,9 @@ h1{font-family:Ruqaa;font-weight:700;text-align:center;font-size:44px;line-heigh
 .chip{border:1px solid rgba(232,201,131,.45);color:#f0dfb5;border-radius:30px;padding:7px 14px;font-size:13px}
 .chip.gold{background:linear-gradient(180deg,#f0d593,#c99a45);color:#1b2a22;border:0;font-weight:700}
 .dedic{margin-top:auto;padding-top:22px;text-align:center}
-.stats{display:flex;gap:12px;justify-content:center;margin:20px auto 0;width:100%;max-width:220px}
-.stats[hidden],.stat[hidden]{display:none}
-.stat{flex:1;background:rgba(232,201,131,.10);border:1px solid rgba(232,201,131,.35);border-radius:18px;padding:10px 8px;text-align:center;color:#f3e2b4}
-.stat .ic{font-size:18px;line-height:1}
-.stat .n{font-size:26px;font-weight:700;color:#ffe7a8;line-height:1.3}
-.stat .lb{font-size:12.5px;opacity:.9}
+.visits{display:table;margin:8px auto 0;background:rgba(255,255,255,.10);border:1px solid rgba(232,201,131,.38);border-radius:999px;padding:3px 14px;font-size:13px;color:#fff}
+.visits b{color:#ffe7a8}
+.visits[hidden]{display:none}
 .dedic .r{width:120px;height:2px;margin:0 auto 12px;background:linear-gradient(90deg,transparent,#e8c983,transparent)}
 .dedic .by{font-weight:700;font-size:15px;color:#f3e2b4}
 .dedic .sd{font-size:13px;color:#e8c983;margin-top:3px}
@@ -139,6 +136,7 @@ body.e .pick button.on{color:#14233a}
  <svg class="orn" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="22" y="22" width="56" height="56"/><rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="16"/></g></svg>
  <h1>أذكار الصباح والمساء</h1>
  <div class="tag">من صحيح السنة — مع العدد والفضل والمصدر</div>
+ <div class="visits" id="visits" hidden>👁️ عدد الزيارات: <b id="vcount"></b></div>
  <div class="tiles">
   <button class="tile m" data-go="m">
    <svg viewBox="0 0 100 100"><g stroke="#fff6dc" stroke-width="3" stroke-linecap="round"><line x1="50" y1="8" x2="50" y2="18" transform="rotate(0 50 50)"/><line x1="50" y1="8" x2="50" y2="18" transform="rotate(30 50 50)"/><line x1="50" y1="8" x2="50" y2="18" transform="rotate(60 50 50)"/><line x1="50" y1="8" x2="50" y2="18" transform="rotate(90 50 50)"/><line x1="50" y1="8" x2="50" y2="18" transform="rotate(120 50 50)"/><line x1="50" y1="8" x2="50" y2="18" transform="rotate(150 50 50)"/><line x1="50" y1="8" x2="50" y2="18" transform="rotate(180 50 50)"/><line x1="50" y1="8" x2="50" y2="18" transform="rotate(210 50 50)"/><line x1="50" y1="8" x2="50" y2="18" transform="rotate(240 50 50)"/><line x1="50" y1="8" x2="50" y2="18" transform="rotate(270 50 50)"/><line x1="50" y1="8" x2="50" y2="18" transform="rotate(300 50 50)"/><line x1="50" y1="8" x2="50" y2="18" transform="rotate(330 50 50)"/></g><circle cx="50" cy="50" r="22" fill="#fff3c4"/></svg>
@@ -156,9 +154,6 @@ body.e .pick button.on{color:#14233a}
   <button class="chip" id="shareBtn">↗ مشاركة</button>
   <button class="chip" id="aboutBtn">ℹ عن الأذكار</button>
   <button class="chip" id="fsBtn">حجم الخط</button>
- </div>
- <div class="stats" id="stats" hidden>
-  <div class="stat" id="stV" hidden><div class="ic">👥</div><div class="n" id="nV"></div><div class="lb">عدد الزيارات</div></div>
  </div>
  <div class="dedic"><div class="r"></div><div class="by">إعداد أ/ محمد بن سعود الخليفي</div><div class="sd">صدقة جارية عنه، ووالديه، وأهل بيته</div></div>
 </div>
@@ -368,19 +363,30 @@ function countOnce(flag, path, title){
 }
 if (standalone) countOnce('azkar-gc-install', PI, 'تثبيت جديد');
 const fmt = n => ar(n.toLocaleString('en-US')).replace(/,/g, '٬');
-function showStat(id, n){
-  if (!(n > 0)) return;
-  $('#n' + id).textContent = fmt(n); $('#st' + id).hidden = false; $('#stats').hidden = false;
-}
-const cached = store.get('azkar-stats', {});
-showStat('V', cached.V);
+function showVisits(n){ if (!(n > 0)) return; $('#vcount').textContent = fmt(n); $('#visits').hidden = false; }
+let shown = store.get('azkar-stats', {}).V || 0;
+showVisits(shown);
 // the plain counter address is served from a cache that can be many hours old;
 // asking with a start date (before the app existed) returns the live total
 const getCount = path => fetch(GC + '/counter/' + encodeURIComponent(path) + '.json?start=2026-01-01', {cache: 'no-store'})
   .then(r => r.ok ? r.json() : null).then(j => j && j.count !== undefined ? parseInt(String(j.count).replace(/[^0-9]/g, ''), 10) : 0).catch(() => 0);
-getCount(PV).then(n => n || getCount(PV + '/')).then(v => {
-  const c = {V: Math.max(v, cached.V || 0)};
-  store.set('azkar-stats', c); showStat('V', c.V);
+// every opening is a visit: the first load is counted by count.js; returning to the app after more than a minute counts again.
+// the server may need a few seconds to add the new visit, so the number shown is at least one more than before.
+function refreshVisits(){
+  const min = shown + 1;
+  getCount(PV).then(n => n || getCount(PV + '/')).then(v => {
+    if (!v) return;
+    shown = Math.max(v, min); store.set('azkar-stats', {V: shown}); showVisits(shown);
+  });
+}
+refreshVisits();
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  if (hiddenAt && Date.now() - hiddenAt > 60000 && navigator.onLine && window.goatcounter && window.goatcounter.count) {
+    window.goatcounter.count(); // same page address count.js uses on first load
+    refreshVisits();
+  }
 });
 
 setFs(store.get('azkar-fs', 1));
