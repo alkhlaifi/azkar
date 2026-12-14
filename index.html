@@ -99,6 +99,14 @@ body.q .top{background:linear-gradient(90deg,#2f7a62,#1d5444)}
 .qpos button{width:44px;height:44px;border-radius:50%;background:var(--soft);font-weight:700;font-size:20px;color:var(--acc)}
 .qpos .v{text-align:center;min-width:120px}
 .qpos .v b{display:block;font-size:24px}
+.qmode{display:flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px}
+.qmode button{flex:1;border-radius:11px;padding:9px 6px;font-weight:700;font-size:14px;color:var(--acc)}
+.qmode button.on{background:var(--acc);color:#fff}
+.qsel{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;margin-top:10px;font-size:14px}
+.qsel select,.qsel input{font:inherit;font-size:15px;border:1.5px solid var(--line);border-radius:12px;padding:7px 8px;background:#fff;color:var(--ink);width:100%}
+.qtbl{width:100%;border-collapse:collapse;margin-top:8px;font-size:13.5px;text-align:center}
+.qtbl th{color:var(--acc);font-weight:700;padding:6px 4px;border-bottom:2px solid var(--line)}
+.qtbl td{padding:7px 4px;border-bottom:1px solid var(--line)}
 .qfoot{text-align:center;font-size:13px;color:var(--muted);padding:6px 0 18px}
 .qfoot button{color:#9b3d22;text-decoration:underline;font-size:13px;margin-top:6px}
 
@@ -405,9 +413,60 @@ function qState(){ // where the reader is in the plan
 }
 const qRange = (a, b) => a === b ? `صفحة ${ar(a)}` : `من صفحة ${ar(a)} إلى ${ar(b)}`;
 function qSurahs(a, b){ const x = qSurahAt(a, true), y = qSurahAt(b, false); return x === y ? `سورة ${x}` : `من سورة ${x} إلى سورة ${y}`; }
+const QAC = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+const QJA = [[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
+const QCUM = QAC.reduce((a, n, i) => (a.push(a[i] + n), a), [0]);
+const qIdx = (su, a) => QCUM[su-1] + a;           // ayah number in the whole Quran (0 = not started)
+function qJuzSA(su, a){ let k = 0; for (let i = 0; i < 30; i++){ const [js, ja] = QJA[i]; if (js < su || (js === su && ja <= Math.max(a,1))) k = i; } return k + 1; }
+function qJuzEnd(j){ if (j >= 30) return [114, 6]; const [ns, na] = QJA[j]; return na > 1 ? [ns, na - 1] : [ns - 1, QAC[ns - 2]]; }
+let qMode = 'plan';
+function qFreeRender(){
+  const st = $('#qStage'), P = qPlan, done = qIdx(P.s, P.a), pct = Math.floor(done / 6236 * 1000) / 10;
+  let h = '<div class="qwrap">';
+  if (done >= 6236){
+    h += `<div class="qcard" style="text-align:center"><div style="font-size:40px">🌿</div><h3 style="font-size:20px">ما شاء الله، أتممت الختمة</h3>
+      <p class="qhint">تقبّل الله منك، وجعل القرآن ربيع قلبك. عدد ختماتك في التطبيق: <b>${ar(store.get('azkar-khatmat', 0))}</b></p>
+      <button class="qbtn gold" id="qAgainF">ابدأ ختمة جديدة</button></div>`;
+  } else {
+    const ns = P.a >= QAC[P.s-1] ? P.s + 1 : P.s, na = P.a >= QAC[P.s-1] ? 1 : P.a + 1;
+    h += `<div class="qcard"><div class="qday">ختمة مفتوحة بلا مدة · موضعك الآن</div>
+      <div class="qwird">${done ? `سورة ${QN[P.s-1]} · الآية ${ar(P.a)}` : 'لم تبدأ بعد'}</div>
+      <div class="qsur">${done ? `الجزء ${ar(qJuzSA(P.s, P.a))} · قرأت ${ar(pct)}٪ من القرآن` : 'سجّل موضعك بعد كل قراءة'}</div>
+      <div class="qbar"><b style="width:${pct}%"></b></div>
+      <a class="qlink" href="https://quran.com/ar/${ns}/${na}" target="_blank" rel="noopener">أكمل من سورة ${QN[ns-1]} الآية ${ar(na)} في المصحف الإلكتروني ↗</a></div>`;
+  }
+  const s0 = Math.max(1, P.s), a0 = done ? P.a : 0;
+  h += `<div class="qcard"><h3>سجّل أين وصلت</h3>
+    <div class="qsel"><span>الجزء</span><select id="fJ">${Array.from({length:30}, (_, i) => `<option value="${i+1}">${ar(i+1)}</option>`).join('')}</select>
+    <span>السورة</span><select id="fS">${QN.map((n, i) => `<option value="${i+1}">${ar(i+1)}. ${n}</option>`).join('')}</select>
+    <span>الآية</span><input id="fA" type="number" inputmode="numeric" min="1"></div>
+    <p class="qhint" id="fHint" style="margin-top:6px"></p>
+    <button class="qbtn" id="fSave">✓ حفظ الموضع</button></div>`;
+  const log = P.log || [];
+  if (log.length) h += `<div class="qcard"><h3>سجل قراءتك</h3><table class="qtbl"><tr><th>التاريخ</th><th>الجزء</th><th>السورة</th><th>الآية</th></tr>
+    ${log.map(r => { const [y, m, d] = r.d.split('-'); return `<tr><td>${ar(d)}/${ar(m)}</td><td>${ar(qJuzSA(r.s, r.a))}</td><td>${QN[r.s-1]}</td><td>${ar(r.a)}</td></tr>`; }).join('')}</table></div>`;
+  h += qFoot(true) + '</div>';
+  st.innerHTML = h;
+  const fS = $('#fS'), fA = $('#fA'), fJ = $('#fJ');
+  const sync = () => { const su = +fS.value, n = QAC[su-1]; fA.max = n; let a = Math.max(1, Math.min(n, +fA.value || 1)); fJ.value = qJuzSA(su, a); $('#fHint').textContent = `عدد آيات سورة ${QN[su-1]}: ${ar(n)} آية`; };
+  fS.value = s0; fA.value = a0 || 1; sync();
+  fS.onchange = () => { fA.value = QAC[+fS.value - 1]; sync(); };
+  fA.oninput = sync;
+  fJ.onchange = () => { const [es, ea] = qJuzEnd(+fJ.value); fS.value = es; fA.value = ea; sync(); toast('آخر آية في الجزء ' + ar(fJ.value)); };
+  $('#fSave').onclick = () => { const su = +fS.value, a = Math.max(1, Math.min(QAC[su-1], +fA.value || 1));
+    const was = qIdx(P.s, P.a); P.s = su; P.a = a; P.log = [{d: today(), s: su, a}].concat(log).slice(0, 30);
+    if (qIdx(su, a) >= 6236 && was < 6236){ store.set('azkar-khatmat', store.get('azkar-khatmat', 0) + 1); if (navigator.vibrate) navigator.vibrate([40,80,40]); toast('أتممت الختمة، تقبّل الله منك'); }
+    else toast('تم حفظ موضعك، تقبّل الله منك');
+    qSave(); qRender(); $('#qStage').scrollTop = 0; };
+  if ($('#qAgainF')) $('#qAgainF').onclick = () => { qPlan = {mode: 'free', s: 1, a: 0, log: []}; qSave(); qRender(); };
+  const rs = $('#qReset'); if (rs) rs.onclick = () => { if (!qConfirm){ qConfirm = true; rs.textContent = 'اضغط مرة أخرى لتأكيد إلغاء الختمة'; return; } qPlan = null; qSave(); qConfirm = false; qRender(); };
+}
 function qTile(){
   qLoad();
   if (!qPlan){ $('#sq').textContent = 'ابدأ خطة ختمة تناسبك'; $('#bq').style.width = '0'; $('#nowq').hidden = true; return; }
+  if (qPlan.mode === 'free'){ const dn = qIdx(qPlan.s, qPlan.a), pc = Math.floor(dn / 6236 * 100);
+    $('#sq').textContent = dn >= 6236 ? 'أتممت الختمة — تقبّل الله منك' : dn ? `وصلت: سورة ${QN[qPlan.s-1]} آية ${ar(qPlan.a)} · ${ar(pc)}٪` : 'ختمة مفتوحة — سجّل موضعك';
+    $('#bq').style.width = (dn / 6236 * 100) + '%'; $('#nowq').hidden = !((qPlan.log || [])[0] && qPlan.log[0].d === today()); return; }
   const {N, ti} = qState(), d = qPlan.done;
   if (d >= N){ $('#sq').textContent = 'أتممت الختمة — تقبّل الله منك'; }
   else { const sg = qPlan.segs[d]; $('#sq').textContent = `وردك: ص ${ar(sg[0])} إلى ${ar(sg[1])} · أنجزت ${ar(d)} من ${ar(N)}`; }
@@ -422,9 +481,19 @@ function openQuran(){
 }
 function qRender(){
   const st = $('#qStage');
+  if (qPlan && qPlan.mode === 'free') return qFreeRender();
+  const modeBar = `<div class="qmode"><button data-m="plan" class="${qMode==='plan'?'on':''}">ختمة بمدة محددة</button><button data-m="free" class="${qMode==='free'?'on':''}">ختمة بلا مدة</button></div>`;
+  if (!qPlan && qMode === 'free'){
+    st.innerHTML = `<div class="qwrap">${modeBar}<div class="qcard"><h3>ختمة مفتوحة بلا مدة</h3>
+      <p class="qhint">لمن يقرأ ليختم دون التزام بموعد: بعد كل قراءة تسجّل أين وصلت (الجزء، السورة، الآية)، ويحفظ التطبيق موضعك ونسبة ما قرأت وسجلًا بتواريخ قراءتك.</p>
+      <button class="qbtn" id="qStartF">ابدأ الختمة</button></div>${qFoot()}</div>`;
+    st.querySelectorAll('.qmode button').forEach(b => b.onclick = () => { qMode = b.dataset.m; qRender(); });
+    $('#qStartF').onclick = () => { qPlan = {mode: 'free', s: 1, a: 0, log: []}; qSave(); toast('بدأت الختمة، أعانك الله'); qRender(); };
+    return;
+  }
   if (!qPlan){
     const per = Math.round(604 / qSel * 10) / 10;
-    st.innerHTML = `<div class="qwrap"><div class="qcard">
+    st.innerHTML = `<div class="qwrap">${modeBar}<div class="qcard">
       <h3>خطة ختمة جديدة</h3>
       <p class="qhint">اختر المدة التي تريد أن تختم فيها القرآن، ويقسم التطبيق الورد على الأيام تلقائيًا (حسب صفحات مصحف المدينة: ٦٠٤ صفحات). اقرأ من مصحفك، ثم علّم على ورد كل يوم هنا.</p>
       <div class="qopts" id="qOpts">${[7,10,15,30,60].map(n => `<button data-d="${n}" class="${qSel===n?'on':''}">${n===30?'شهر':ar(n)+' أيام'.replace(' أيام', n>10?' يومًا':' أيام')}</button>`).join('')}</div>
@@ -439,6 +508,7 @@ function qRender(){
       st.querySelectorAll('#qOpts button').forEach(b => b.classList.toggle('on', +b.dataset.d === d)); };
     st.querySelectorAll('#qOpts button').forEach(b => b.onclick = () => { $('#qDays').value = b.dataset.d; upd(); });
     $('#qDays').oninput = upd; $('#qFrom').oninput = upd;
+    st.querySelectorAll('.qmode button').forEach(b => b.onclick = () => { qMode = b.dataset.m; qRender(); });
     $('#qStart').onclick = () => { const d = Math.max(1, Math.min(365, +$('#qDays').value || 30)), f = Math.max(1, Math.min(604, +$('#qFrom').value || 1));
       qSel = d; qPlan = qNewPlan(d, f); qSave(); toast('بدأت الختمة، أعانك الله'); qRender(); };
     return;
