@@ -60,6 +60,48 @@ h1{font-family:Ruqaa;font-weight:700;text-align:center;font-size:44px;line-heigh
 .dedic .by{font-weight:700;font-size:15px;color:#f3e2b4}
 .dedic .sd{font-size:13px;color:#e8c983;margin-top:3px}
 
+
+/* QURAN KHATMA */
+.tile.q{background:linear-gradient(135deg,#4f9a7e,#23604f 60%,#173f35);color:#f3ead0}
+.tile.q .now{color:#1d5444}
+#quran{background:var(--bg)}
+body.q{--acc:#2f7a62;--acc2:#c99a45;--soft:#e6f1ea;--line:#d9e6dc}
+body.q .top{background:linear-gradient(90deg,#2f7a62,#1d5444)}
+.qwrap{max-width:560px;margin:0 auto;display:grid;gap:12px}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 6px 18px rgba(20,60,40,.08)}
+.qcard h3{font-size:16px;color:var(--acc);margin-bottom:8px}
+.qhint{font-size:13px;color:var(--muted);line-height:1.8}
+.qopts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.qopts button{border:1.5px solid var(--acc);color:var(--acc);border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px}
+.qopts button.on{background:var(--acc);color:#fff}
+.qrow{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;flex-wrap:wrap}
+.qrow input{width:84px;font:inherit;font-size:16px;text-align:center;border:1.5px solid var(--line);border-radius:12px;padding:6px;background:#fff;color:var(--ink)}
+.qbtn{display:block;width:100%;margin-top:14px;background:linear-gradient(180deg,#3d8f74,#256650);color:#fff;border-radius:16px;padding:12px;font-weight:700;font-size:16px}
+.qbtn.gold{background:linear-gradient(180deg,#f0d593,#c99a45);color:#1b2a22}
+.qbtn.line{background:none;border:1.5px solid var(--acc);color:var(--acc)}
+.qbtn.sm{display:inline-block;width:auto;padding:8px 14px;font-size:14px;margin-top:8px}
+.qday{font-size:13px;color:var(--muted)}
+.qwird{font-size:20px;font-weight:700;margin:4px 0 2px;color:var(--ink)}
+.qsur{font-size:14px;color:var(--acc);line-height:1.8}
+.qlink{display:inline-block;margin-top:8px;font-size:13px;color:var(--acc);text-decoration:underline}
+.qdone{display:inline-block;margin-top:10px;background:#e3f3e8;color:#226a42;border-radius:12px;padding:6px 12px;font-weight:700;font-size:14px}
+.qwarn{background:#fff4dc;border:1px solid #e8c983;border-radius:16px;padding:14px;font-size:14px;line-height:1.8;color:#5a4520}
+.qwarn .qbtn{margin-top:8px;padding:10px;font-size:14px}
+.qbar{height:8px;border-radius:8px;background:var(--soft);overflow:hidden;margin-top:8px}
+.qbar b{display:block;height:100%;background:var(--acc);border-radius:8px;transition:width .4s}
+.qgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+.qgrid button{aspect-ratio:1;border-radius:12px;background:var(--soft);font-weight:700;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;color:var(--ink);border:2px solid transparent}
+.qgrid button small{font-size:9.5px;font-weight:400;opacity:.75;margin-top:2px}
+.qgrid button.d{background:var(--acc);color:#fff}
+.qgrid button.t{border-color:var(--acc2)}
+.qgrid button.x{background:#fbe3dc;color:#9b3d22}
+.qpos{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px}
+.qpos button{width:44px;height:44px;border-radius:50%;background:var(--soft);font-weight:700;font-size:20px;color:var(--acc)}
+.qpos .v{text-align:center;min-width:120px}
+.qpos .v b{display:block;font-size:24px}
+.qfoot{text-align:center;font-size:13px;color:var(--muted);padding:6px 0 18px}
+.qfoot button{color:#9b3d22;text-decoration:underline;font-size:13px;margin-top:6px}
+
 /* READER */
 #reader{background:var(--bg)}
 .top{padding:calc(var(--safe-t) + 10px) 14px 10px;display:flex;align-items:center;gap:10px;color:#fff}
@@ -148,6 +190,11 @@ body.e .pick button.on{color:#14233a}
    <div style="flex:1"><div class="t">أذكار المساء</div><div class="s" id="se">١٦ ذكرًا</div><div class="bar"><b id="be" style="width:0"></b></div></div>
    <span class="now" id="nowe" hidden>وقتها الآن</span>
   </button>
+  <button class="tile q" data-go="q">
+   <svg viewBox="0 0 100 100"><g fill="none" stroke="#f6e7bd" stroke-width="4" stroke-linejoin="round"><path d="M50 30C40 22 26 21 14 24v50c12-3 26-2 36 6 10-8 24-9 36-6V24c-12-3-26-2-36 6z"/><path d="M50 30v50"/></g><path d="M50 12l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" fill="#f6e7bd"/></svg>
+   <div style="flex:1"><div class="t">ورد ختم القرآن</div><div class="s" id="sq">ابدأ خطة ختمة تناسبك</div><div class="bar"><b id="bq" style="width:0"></b></div></div>
+   <span class="now" id="nowq" hidden>✓ أنجزت ورد اليوم</span>
+  </button>
  </div>
  <div class="tools">
   <button class="chip gold" id="installBtn">📲 ثبّت التطبيق</button>
@@ -173,6 +220,12 @@ body.e .pick button.on{color:#14233a}
   </button><div class="cnt-lbl" id="cLbl"></div></div>
   <button class="nav" id="nextBtn" aria-label="التالي"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
  </div>
+</section>
+
+<!-- QURAN KHATMA -->
+<section id="quran" class="view">
+ <div class="top"><button class="ib" id="qBack" aria-label="الرئيسية">⌂</button><div class="ttl">ورد ختم القرآن</div><div class="ib" style="visibility:hidden"></div></div>
+ <div class="stage" id="qStage"></div>
 </section>
 
 <!-- DONE -->
@@ -254,6 +307,7 @@ function home(){
   const h = new Date().getHours();
   $('#nowm').hidden = !(h >= 3 && h < 13);
   $('#nowe').hidden = !(h >= 14 && h < 24);
+  qTile();
   show('home');
 }
 function open(s, i){
@@ -316,8 +370,137 @@ async function share(){
   try{ await navigator.clipboard.writeText(SHARE_TEXT+'\n'+data.url); toast('تم نسخ الرابط'); }catch(e){ toast(data.url); }
 }
 
+// ---------------- Quran khatma plan (pages of the Madinah mushaf, 604 pages) ----------------
+const QN = ["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبإ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبإ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
+const QSP = [1, 2, 50, 77, 106, 128, 151, 177, 187, 208, 221, 235, 249, 255, 262, 267, 282, 293, 305, 312, 322, 332, 342, 350, 359, 367, 377, 385, 396, 404, 411, 415, 418, 428, 434, 440, 446, 453, 458, 467, 477, 483, 489, 496, 499, 502, 507, 511, 515, 518, 520, 523, 526, 528, 531, 534, 537, 542, 545, 549, 551, 553, 554, 556, 558, 560, 562, 564, 566, 568, 570, 572, 574, 575, 577, 578, 580, 582, 583, 585, 586, 587, 587, 589, 590, 591, 591, 592, 593, 594, 595, 595, 596, 596, 597, 597, 598, 598, 599, 599, 600, 600, 601, 601, 601, 602, 602, 602, 603, 603, 603, 604, 604, 604];
+const QJP = [1, 22, 42, 62, 82, 102, 121, 142, 162, 182, 201, 222, 242, 262, 282, 302, 322, 342, 362, 382, 402, 422, 442, 462, 482, 502, 522, 542, 562, 582];
+const QK = 'azkar-khatma';
+const qDay = s => { const [y,m,d] = s.split('-').map(Number); return Date.UTC(y, m-1, d) / 864e5; };
+const qToday = () => qDay(today());
+const qStr = n => { const d = new Date(n * 864e5); return d.getUTCFullYear()+'-'+(d.getUTCMonth()+1)+'-'+d.getUTCDate(); };
+function qSurahAt(p, top){ // surah at the top (top=true) or bottom of a page
+  if (top){ const i = QSP.indexOf(p); if (i >= 0) return QN[i]; }
+  let k = 0; for (let i = 0; i < 114; i++) if (top ? QSP[i] < p : QSP[i] <= p) k = i; return QN[k];
+}
+function qJuz(p){ let k = 0; for (let i = 0; i < 30; i++) if (QJP[i] <= p) k = i; return k + 1; }
+function qSplit(a, b, days){ // even split of pages a..b over days
+  const n = b - a + 1; days = Math.max(1, Math.min(days, n)); const out = []; let from = a;
+  for (let i = 0; i < days; i++){ const sz = Math.round(n*(i+1)/days) - Math.round(n*i/days); out.push([from, from+sz-1]); from += sz; }
+  return out;
+}
+function qNewPlan(days, startPage){
+  let segs;
+  if (startPage === 1 && 30 % days === 0){ const per = 30/days; segs = []; for (let i = 0; i < days; i++) segs.push([QJP[i*per], i === days-1 ? 604 : QJP[(i+1)*per] - 1]); }
+  else segs = qSplit(startPage, 604, days);
+  return {start: today(), segs, done: 0, pos: startPage - 1};
+}
+let qPlan = null, qSel = 30, qConfirm = false;
+const qLoad = () => { qPlan = store.get(QK, null); };
+const qSave = () => store.set(QK, qPlan);
+function qState(){ // where the reader is in the plan
+  const N = qPlan.segs.length, di = qToday() - qDay(qPlan.start);
+  const ti = Math.min(Math.max(di, 0), N - 1);          // today's day in the plan
+  const behind = Math.max(0, Math.min(di, N) - qPlan.done); // missed days before today
+  return {N, di, ti, behind};
+}
+const qRange = (a, b) => a === b ? `صفحة ${ar(a)}` : `من صفحة ${ar(a)} إلى ${ar(b)}`;
+function qSurahs(a, b){ const x = qSurahAt(a, true), y = qSurahAt(b, false); return x === y ? `سورة ${x}` : `من سورة ${x} إلى سورة ${y}`; }
+function qTile(){
+  qLoad();
+  if (!qPlan){ $('#sq').textContent = 'ابدأ خطة ختمة تناسبك'; $('#bq').style.width = '0'; $('#nowq').hidden = true; return; }
+  const {N, ti} = qState(), d = qPlan.done;
+  if (d >= N){ $('#sq').textContent = 'أتممت الختمة — تقبّل الله منك'; }
+  else { const sg = qPlan.segs[d]; $('#sq').textContent = `وردك: ص ${ar(sg[0])} إلى ${ar(sg[1])} · أنجزت ${ar(d)} من ${ar(N)}`; }
+  $('#bq').style.width = (d/N*100)+'%';
+  $('#nowq').hidden = !(d >= ti + 1 && d < N) ;
+}
+function openQuran(){
+  qLoad(); qConfirm = false;
+  document.body.className = 'q';
+  document.querySelector('meta[name=theme-color]').content = '#1d5444';
+  show('quran'); qRender(); $('#qStage').scrollTop = 0;
+}
+function qRender(){
+  const st = $('#qStage');
+  if (!qPlan){
+    const per = Math.round(604 / qSel * 10) / 10;
+    st.innerHTML = `<div class="qwrap"><div class="qcard">
+      <h3>خطة ختمة جديدة</h3>
+      <p class="qhint">اختر المدة التي تريد أن تختم فيها القرآن، ويقسم التطبيق الورد على الأيام تلقائيًا (حسب صفحات مصحف المدينة: ٦٠٤ صفحات). اقرأ من مصحفك، ثم علّم على ورد كل يوم هنا.</p>
+      <div class="qopts" id="qOpts">${[7,10,15,30,60].map(n => `<button data-d="${n}" class="${qSel===n?'on':''}">${n===30?'شهر':ar(n)+' أيام'.replace(' أيام', n>10?' يومًا':' أيام')}</button>`).join('')}</div>
+      <div class="qrow">أو عدد أيام آخر: <input id="qDays" type="number" inputmode="numeric" min="1" max="365" value="${qSel}"></div>
+      <div class="qrow">أبدأ من صفحة: <input id="qFrom" type="number" inputmode="numeric" min="1" max="604" value="1"> <span class="qhint">(١ للبداية من الفاتحة)</span></div>
+      <p class="qhint" id="qPer" style="margin-top:10px">وردك اليومي: نحو ${ar(per)} صفحة${qSel===30?' (جزء واحد)':''}</p>
+      <button class="qbtn" id="qStart">ابدأ الختمة</button>
+    </div>${qFoot()}</div>`;
+    const upd = () => { const d = Math.max(1, Math.min(365, +$('#qDays').value || 30)), f = Math.max(1, Math.min(604, +$('#qFrom').value || 1));
+      const pg = 604 - f + 1, v = Math.round(pg / Math.min(d, pg) * 10) / 10;
+      $('#qPer').textContent = `وردك اليومي: نحو ${ar(v)} صفحة` + (f === 1 && d === 30 ? ' (جزء واحد)' : '');
+      st.querySelectorAll('#qOpts button').forEach(b => b.classList.toggle('on', +b.dataset.d === d)); };
+    st.querySelectorAll('#qOpts button').forEach(b => b.onclick = () => { $('#qDays').value = b.dataset.d; upd(); });
+    $('#qDays').oninput = upd; $('#qFrom').oninput = upd;
+    $('#qStart').onclick = () => { const d = Math.max(1, Math.min(365, +$('#qDays').value || 30)), f = Math.max(1, Math.min(604, +$('#qFrom').value || 1));
+      qSel = d; qPlan = qNewPlan(d, f); qSave(); toast('بدأت الختمة، أعانك الله'); qRender(); };
+    return;
+  }
+  const {N, di, ti, behind} = qState(), d = qPlan.done;
+  let h = '<div class="qwrap">';
+  if (d >= N){
+    h += `<div class="qcard" style="text-align:center"><div style="font-size:40px">🌿</div><h3 style="font-size:20px">ما شاء الله، أتممت الختمة</h3>
+      <p class="qhint">تقبّل الله منك، وجعل القرآن ربيع قلبك. عدد ختماتك في التطبيق: <b>${ar(store.get('azkar-khatmat', 0))}</b></p>
+      <button class="qbtn gold" id="qAgain">ابدأ ختمة جديدة</button></div>`;
+  } else {
+    const sg = qPlan.segs[d], todayDone = d >= ti + 1;
+    if (behind > 0 && !todayDone){
+      const left = N - Math.min(di, N), dd = behind === 1 ? 'وردُ يومٍ واحد' : behind === 2 ? 'وردُ يومين' : `وردُ ${ar(behind)} ${behind <= 10 ? 'أيام' : 'يومًا'}`;
+      h += `<div class="qwarn">فاتك ${dd}. لا بأس، اختر ما يناسبك:
+        ${left > 0 ? `<button class="qbtn" id="qSpread">وزّع المتبقي على الأيام الباقية (${ar(left)}) لتختم في موعدك</button>` : ''}
+        <button class="qbtn line" id="qExtend">مدّد الختمة ${behind === 1 ? 'يومًا' : behind === 2 ? 'يومين' : ar(behind) + ' أيام'} وأكمل من حيث توقفت</button></div>`;
+    }
+    h += `<div class="qcard"><div class="qday">${todayDone || behind ? 'الورد التالي' : 'ورد اليوم'} · اليوم ${ar(Math.min(di, N-1) + 1)} من ${ar(N)}</div>
+      <div class="qwird">${qRange(sg[0], sg[1])}</div>
+      <div class="qsur">${qSurahs(sg[0], sg[1])} · الجزء ${ar(qJuz(sg[0]))}${qJuz(sg[1]) !== qJuz(sg[0]) ? '–' + ar(qJuz(sg[1])) : ''}</div>
+      ${todayDone ? '<div class="qdone">✓ أنجزت ورد اليوم، بارك الله فيك</div>' : ''}
+      <button class="qbtn" id="qMark">✓ أنجزت هذا الورد</button>
+      <a class="qlink" href="https://quran.com/ar/page/${sg[0]}" target="_blank" rel="noopener">افتح الصفحة ${ar(sg[0])} في المصحف الإلكتروني ↗</a></div>`;
+  }
+  const pct = Math.round(d / N * 100);
+  h += `<div class="qcard"><h3>جدول الختمة</h3><div class="qhint">أنجزت ${ar(d)} من ${ar(N)} وردًا (${ar(pct)}٪) — اضغط على اليوم لتعليمه أو إلغاء تعليمه.</div>
+    <div class="qbar"><b style="width:${pct}%"></b></div>
+    <div class="qgrid">${qPlan.segs.map((g, i) => `<button data-i="${i}" class="${i < d ? 'd' : (i < Math.min(di, N) ? 'x' : '')} ${i === ti && d < N ? 't' : ''}">${i < d ? '✓' : ar(i+1)}<small>ص${ar(g[0])}</small></button>`).join('')}</div>
+    <p class="qhint" style="margin-top:8px">🟩 منجز · 🟥 فائت · الإطار الذهبي: اليوم</p></div>`;
+  const pos = qPlan.pos;
+  h += `<div class="qcard"><h3>آخر موضع توقفت عنده</h3>
+    <div class="qpos"><button id="qPm" aria-label="أنقص">−</button><div class="v">${pos ? `<b>صفحة ${ar(pos)}</b><span class="qsur">سورة ${qSurahAt(pos, false)} · الجزء ${ar(qJuz(pos))}</span>` : '<b>لم تبدأ بعد</b>'}</div><button id="qPp" aria-label="زد">+</button></div>
+    <p class="qhint" style="text-align:center;margin-top:6px">يتحدث تلقائيًا عند إنجاز الورد، وعدّله بالزرين إن توقفت في منتصفه.</p></div>`;
+  h += qFoot(true) + '</div>';
+  st.innerHTML = h;
+  const done = n => { const before = qPlan.done; qPlan.done = Math.max(0, Math.min(N, n));
+    if (qPlan.done > before) qPlan.pos = qPlan.segs[qPlan.done - 1][1];
+    else if (qPlan.done < before) qPlan.pos = qPlan.done ? qPlan.segs[qPlan.done - 1][1] : qPlan.segs[0][0] - 1;
+    if (before < N && qPlan.done === N){ store.set('azkar-khatmat', store.get('azkar-khatmat', 0) + 1); if (navigator.vibrate) navigator.vibrate([40,80,40]); }
+    else if (qPlan.done > before && navigator.vibrate) navigator.vibrate(20);
+    if (before === N && qPlan.done < N) store.set('azkar-khatmat', Math.max(0, store.get('azkar-khatmat', 0) - 1));
+    qSave(); qRender(); };
+  if ($('#qMark')) $('#qMark').onclick = () => { done(d + 1); toast(d + 1 >= N ? 'أتممت الختمة، تقبّل الله منك' : 'تقبّل الله منك'); };
+  st.querySelectorAll('.qgrid button').forEach(b => b.onclick = () => { const i = +b.dataset.i; done(i < d ? i : i + 1); });
+  const shift = k => { qPlan.start = qStr(qDay(qPlan.start) + k); };
+  if ($('#qSpread')) $('#qSpread').onclick = () => { const left = N - Math.min(di, N); const a = qPlan.segs[d][0], b = qPlan.segs[N-1][1];
+    shift(behind); qPlan.segs = qPlan.segs.slice(0, d).concat(qSplit(a, b, left)); qSave(); qRender(); toast('تم توزيع الورد على الأيام الباقية'); };
+  if ($('#qExtend')) $('#qExtend').onclick = () => { shift(behind); qSave(); qRender(); toast('تم تمديد الختمة'); };
+  if ($('#qAgain')) $('#qAgain').onclick = () => { qPlan = null; qSave(); qRender(); };
+  $('#qPm').onclick = () => { qPlan.pos = Math.max(0, qPlan.pos - 1); qSave(); qRender(); };
+  $('#qPp').onclick = () => { qPlan.pos = Math.min(604, qPlan.pos + 1); qSave(); qRender(); };
+  const rs = $('#qReset'); if (rs) rs.onclick = () => { if (!qConfirm){ qConfirm = true; rs.textContent = 'اضغط مرة أخرى لتأكيد إلغاء الخطة'; return; } qPlan = null; qSave(); qConfirm = false; qRender(); };
+}
+function qFoot(plan){
+  const k = store.get('azkar-khatmat', 0);
+  return `<div class="qfoot">${k ? `عدد ختماتك في التطبيق: ${ar(k)}<br>` : ''}${plan ? '<button id="qReset">إلغاء هذه الخطة والبدء من جديد</button>' : ''}</div>`;
+}
+$('#qBack').onclick = home;
+
 // events
-document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => open(b.dataset.go));
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => b.dataset.go === 'q' ? openQuran() : open(b.dataset.go));
 $('#backBtn').onclick = home; $('#homeBtn2').onclick = home;
 $('#counter').onclick = tap; $('#nextBtn').onclick = next; $('#prevBtn').onclick = prev;
 $('#shareBtn').onclick = share; $('#shareBtn2').onclick = share;
